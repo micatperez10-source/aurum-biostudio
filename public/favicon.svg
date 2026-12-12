@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aurum BioStudio">
+  <rect width="64" height="64" rx="14" fill="#255643"/>
+  <path d="M25 13c10 7 4 14 14 21s-4 14 0 17" fill="none" stroke="#B08D3C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 13c-10 7-4 14-14 21s4 14 0 17" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 20h10M25 27h14M25 37h14M27 44h10" fill="none" stroke="#B08D3C" stroke-width="2" stroke-linecap="round"/>
+</svg>
