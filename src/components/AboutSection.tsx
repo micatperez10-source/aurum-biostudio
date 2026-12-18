@@ -20,8 +20,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
 
   const confidentialityText =
     lang === 'en'
-      ? 'All data is treated as confidential. A mutual NDA is available before sharing sensitive files.'
-      : 'Todos los datos son tratados con confidencialidad. Podemos firmar un NDA mutuo antes de compartir archivos sensibles.';
+      ? 'All data is treated as confidential. A mutual NDA is available before sharing confidential non-sensitive or anonymized data (never clinical, patient, or identifiable).'
+      : 'Todos los datos son tratados con confidencialidad. Podemos firmar un NDA mutuo antes de compartir datos confidenciales no sensibles o anonimizados (nunca clínicos, pacientes ni identificables).';
 
   return (
     <section id="about" className="bg-[#DDD6C9] py-16 sm:py-24">
@@ -42,6 +42,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
           <p className="mt-6 font-sans text-lg font-medium leading-relaxed text-[#958965] sm:text-xl">
             {t.about.text}
           </p>
+
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[#255643]">
+            <a href="https://github.com/micatperez10-source/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#1C4232]">GitHub</a>
+            <a href="https://www.linkedin.com/in/micaela-perez10/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#1C4232]">LinkedIn</a>
+          </div>
 
           <div className="mt-8 border-t border-[#E6E4DF] pt-8">
             <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[#827D75]">

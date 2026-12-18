@@ -135,9 +135,58 @@ export interface ContactModalContent {
   uncertainMessage: string;
   emailValidationError: string;
   messageValidationError: string;
+  consentValidationError: string;
+  serviceOptions: Array<{ value: string; label: string }>;
+  consentLabel: string;
   privacyNote: string;
   formspreeNote: string;
   serviceInterestLabel: string;
+}
+
+export interface CaseStudyFigure {
+  src: string;
+  alt: string;
+  caption: string;
+  tabLabel: string;
+  shortCaption: string;
+}
+
+export interface CaseStudyContent {
+  tag: string;
+  title: string;
+  badge: string;
+  neutralNote: string;
+  contextTitle: string;
+  contextItems: string[];
+  verdictTitle: string;
+  verdictBadge: string;
+  verdictText: string;
+  comparisonTitle: string;
+  comparisonHeaders: string[];
+  comparisonRows: string[][];
+  decisionLabel: string;
+  decisionText: string;
+  figuresTitle: string;
+  accordionSummary: string;
+  expandFigure: string;
+  closeLightbox: string;
+  previousFigure: string;
+  nextFigure: string;
+  methodologyTitle: string;
+  figures: CaseStudyFigure[];
+  tableToggle: string;
+  tableHeaders: string[];
+  tableRows: string[][];
+  risksTitle: string;
+  risks: string[];
+  nextTitle: string;
+  nextSteps: string[];
+  conditionsTitle: string;
+  conditions: string[];
+  ctaText: string;
+  ctaButton: string;
+  sourceLabel: string;
+  sourceText: string;
 }
 
 export interface DataReviewTool {
@@ -318,6 +367,7 @@ export interface TranslationContent {
   hero: HeroContent;
   whatIDo: WhatIDoContent;
   services: ServicesContent;
+  caseStudy: CaseStudyContent;
   process: ProcessContent;
   howIWork: HowIWorkContent;
   about: AboutContent;

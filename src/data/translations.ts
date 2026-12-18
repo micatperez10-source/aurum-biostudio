@@ -6,7 +6,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     nav: {
       brand: 'Aurum BioStudio',
       subbrand: 'Clear biological data analysis',
-      badge: 'Clear explanations and practical results',
+      badge: 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH) · 3 FOUNDING SLOTS / MONTH',
       home: 'Home',
       whatIDo: 'What I do',
       services: 'Services',
@@ -14,60 +14,68 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       about: 'About',
       faq: 'FAQ',
       contact: 'Contact',
-      bookCall: 'Book a free call',
+      bookCall: 'Reserve a spot',
       docsBtn: 'Sample deliverables',
     },
 
     hero: {
-      eyebrow: 'FOR LABS, STARTUPS AND RESEARCHERS',
-      title: 'Turn biological data into clear results.',
-      titleHighlight:
-        'and I handle your analysis, start to finish.',
-      subtitle:
-        'I help research labs and biotech teams analyze their data, create clear visualizations and understand what to do next. No endless reports, just results you can actually use.',
-      ctaButton: 'Tell me about your project',
-      ctaNote: 'Free call. No commitment required.',
+      eyebrow: 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH) · 3 FOUNDING SLOTS / MONTH',
+      title: 'Is your result a real signal or a false positive?',
+      titleHighlight: '',
+      subtitle: 'I review your non-sensitive biological data with a QA mindset in 5 business days: I separate noise from signal, document biases, and tell you what to do before repeating assays, pitching to investors, or submitting a paper.',
+      ctaButton: 'Reserve founding spot — US$ 240',
+      ctaNote: '24-hour viability guarantee (100% refund if there is no minimum basis) · NDA available · No clinical or identifiable data',
     },
 
     whatIDo: {
-      tag: 'WHAT I CAN HELP WITH',
-      title: 'Clear support for biological data',
+      tag: 'WHAT YOU GET',
+      title: 'Clear, defensible deliverables',
       intro:
-        'I help you understand your data, answer focused questions, and turn results into useful graphs, tables, and reports.',
+        'A closed-scope audit designed to give you a clear answer and concrete next steps.',
       items: [
         {
-          id: 'review',
-          title: 'Data review',
+          id: 'verdict',
+          title: 'Defensible verdict',
           description:
-            'A first look at your dataset, your questions and the best way to approach the analysis.',
+            'Real signal, false positive/bias, or noise, with a concrete recommendation on what to do next.',
         },
         {
-          id: 'analysis',
-          title: 'Data analysis',
+          id: 'figures',
+          title: 'Figures ready to defend',
           description:
-            'Exploration, cleaning, and statistical analysis according to the goals of your project.',
+            '3 to 5 reproducible, high-resolution figures ready for a paper, technical report, or presentation.',
         },
         {
-          id: 'visualization',
-          title: 'Clear visualizations',
+          id: 'code',
+          title: 'Code without a black box',
           description:
-            'Graphs and tables that help your team see patterns and communicate results.',
-        },
-        {
-          id: 'reporting',
-          title: 'Reports and next steps',
-          description:
-            'A concise explanation of what was done, what the results show, and what could come next.',
+            'Clean scripts (R/Python) and a plain-language summary so your team can repeat the analysis.',
         },
       ],
     },
 
     services: {
-      tag: 'SERVICES AND PRICING',
-      title: 'Choose the support your project needs',
+      tag: 'THE SERVICE',
+      title: 'Data Verdict',
       intro:
-        'Choose the level of support that fits your project. We define the scope, timeline, and deliverables before any work begins.',
+        'Closed scope, closed price, closed deadline.',
       packages: [
+        {
+          id: 'data-verdict',
+          title: 'Data Verdict',
+          description: 'Is your result real signal or a false positive? Avoid submitting a paper, repeating experiments, or presenting to investors based on a false positive or a technical bias in your data.',
+          price: 'US$ 240',
+          timeline: 'Delivery in 5 business days from receiving the files',
+          features: [
+            '1 scoped dataset (1 experiment or main comparison, up to 50 samples)',
+            'Clear verdict: real signal, false positive/bias, or noise',
+            '3 to 5 reproducible figures ready for a paper or presentation',
+            'Risk list: biases, batch effects, and limits of your data',
+            '45-minute call to review findings (includes 1 round of adjustments)',
+            '24-hour viability guarantee: 100% refund if, when reviewing the files, I confirm the dataset does not have the minimum structure to give you a solid verdict.',
+          ],
+          ctaText: 'Request founding spot (3/3 spots left this month)',
+        },
         {
           id: 'data-review',
           title: 'Data Review',
@@ -116,7 +124,84 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         },
       ],
       note:
-        'Prices are starting points. The final price depends on the dataset, number of samples, type of analysis, and expected deliverables.',
+        'Scope: one dataset, up to [N] samples. Larger projects are quoted separately.',
+    },
+
+    caseStudy: {
+      tag: 'SAMPLE AUDIT #01',
+      title: 'Data Verdict: Real biological signal or a qPCR efficiency bias?',
+      badge: 'DEMONSTRATION CASE · PUBLIC DATASET (CC BY 4.0)',
+      neutralNote: 'Public benchmark dataset (CC BY 4.0) — Damgaard & Treebak, University of Copenhagen (Example qPCR.xlsx). Methodological sensitivity demonstration.',
+      contextTitle: 'The problem audited',
+      contextItems: [
+        'Dataset: 10 experimental samples (Control n=5 vs. NR n=5), evaluating the gene of interest Nmrk2 normalized against the geometric mean of two reference genes (18s and Gapdh).',
+        'Critical question: Does the Nmrk2 expression drop hold when correcting for real amplification efficiencies (Amp. F: 18s = 2.062, Gapdh = 1.942, Nmrk2 = 1.975) versus the classic method that assumes perfect efficiency (E = 2.0)?',
+        'A second simulated scenario was also reviewed: "Scenario 7 - All qPCR imperfect" (Proof of concept.xlsx), with 2 reference genes, imperfect efficiencies AF = 1.7569, 1.8271 and 2.3051, n = 4 per group.',
+      ],
+      verdictTitle: 'Executive verdict',
+      verdictBadge: 'ROBUST SIGNAL',
+      verdictText: 'In Example qPCR.xlsx the Nmrk2 reduction in the NR group is a consistent signal and robust to method choice — not an efficiency bias (NR/Control = 0.28x in both methods). In Scenario 7 (simulated), assuming AF = 2.0 inflates variance and yields p = 0.0586, while the adjusted protocol recovers p = 0.0196.',
+      comparisonTitle: 'Side-by-side comparison (Example qPCR.xlsx)',
+      comparisonHeaders: ['Method', 'Control (mean ± SD)', 'NR (mean ± SD)', 'Fold-change', 'Statistics'],
+      comparisonRows: [
+        ['Classic (E = 2.0)', '0.00451 (±0.00132)', '0.00126 (±0.00060)', '0.28x (log2FC = -1.84)', 'Welch t-test p = 0.0030 · Mann-Whitney p = 0.0079'],
+        ['Adjusted (real Amp. F)', '0.00597 (±0.00171)', '0.00170 (±0.00081)', '0.28x (log2FC = -1.81)', 'Welch t-test p = 0.0027 · Mann-Whitney p = 0.0079'],
+      ],
+      decisionLabel: 'Actionable decision',
+      decisionText: 'You can move forward with confidence in the direction of the biological effect, avoiding both false alarms and discarding a valid finding due to methodological doubts.',
+      figuresTitle: 'Analysis figures (5 reproducible plots)',
+      accordionSummary: 'View audited setup, documented risks & next steps',
+      expandFigure: 'Enlarge figure',
+      closeLightbox: 'Close',
+      previousFigure: 'Previous figure',
+      nextFigure: 'Next figure',
+      methodologyTitle: 'Methodological details',
+      figures: [
+        { src: '/cases/veredicto_fig1_curva_eficiencias.png', alt: 'Standard curve and amplification efficiencies for 18s, Gapdh and Nmrk2', caption: 'Fig 1 — Standard curve and amplification efficiencies (Amp. F): 18s = 2.0618, Gapdh = 1.9424, Nmrk2 = 1.9755 (6 dilutions 1:2, triplicates).', tabLabel: 'Fig 1 · Standard Curve', shortCaption: 'Standard curves and real amplification efficiencies for 18s, Gapdh and Nmrk2.' },
+        { src: '/cases/veredicto_fig2_experimental_comparacion.png', alt: 'Experimental comparison classic vs adjusted method', caption: 'Fig 2 — Experimental comparison (Example qPCR.xlsx): normalized expression by method (Classic E=2.0 vs. Adjusted real Amp. F), Control vs. NR.', tabLabel: 'Fig 2 · Experimental Comparison', shortCaption: 'Classic vs. real-efficiency adjusted normalization, Control vs. NR.' },
+        { src: '/cases/veredicto_fig3_delta_muestras.png', alt: 'Per-sample delta between methods', caption: 'Fig 3 — Per-sample difference (n=10): how much each sample shifts when correcting for real efficiencies.', tabLabel: 'Fig 3 · Sample Shift', shortCaption: 'Per-sample shift when correcting for real amplification efficiency.' },
+        { src: '/cases/veredicto_fig4_scenario7_pvalor.png', alt: 'Scenario 7 p-value comparison classic vs adjusted', caption: 'Fig 4 — Scenario 7 (simulated, "All qPCR imperfect"): assuming AF = 2.0 inflates variance (p = 0.0586); the adjusted protocol recovers p = 0.0196.', tabLabel: 'Fig 4 · Scenario 7 Variance', shortCaption: 'Scenario 7: assuming AF = 2.0 inflates variance and changes the p-value.' },
+        { src: '/cases/veredicto_fig5_scenario7_muestras.png', alt: 'Scenario 7 per-sample values classic vs adjusted', caption: 'Fig 5 — Scenario 7 per-sample values (n=4 per group), classic vs. adjusted, showing the variance inflation under AF = 2.0.', tabLabel: 'Fig 5 · Scenario 7 Samples', shortCaption: 'Scenario 7 per sample: the adjusted method reduces dispersion.' },
+      ],
+      tableToggle: 'View sample table (n=10)',
+      tableHeaders: ['Sample', '18s (CT)', 'Gapdh (CT)', 'Nmrk2 (CT)', 'Classic', 'Adjusted'],
+      tableRows: [
+        ['Control 1', '15.89', '20.06', '26.55', '0.0026', '0.0035'],
+        ['Control 2', '14.86', '18.24', '24.17', '0.0051', '0.0066'],
+        ['Control 3', '18.52', '22.22', '27.91', '0.0054', '0.0073'],
+        ['Control 4', '15.20', '18.33', '24.20', '0.0058', '0.0075'],
+        ['Control 5', '18.29', '21.18', '27.83', '0.0037', '0.0050'],
+        ['NR 1', '16.75', '20.53', '28.69', '0.0009', '0.0013'],
+        ['NR 2', '16.14', '19.56', '27.99', '0.0009', '0.0012'],
+        ['NR 3', '14.85', '18.51', '26.82', '0.0009', '0.0012'],
+        ['NR 4', '16.22', '19.38', '27.40', '0.0013', '0.0017'],
+        ['NR 5', '16.97', '20.07', '27.30', '0.0023', '0.0031'],
+      ],
+      risksTitle: 'Documented risks',
+      risks: [
+        'Mix of experimental and simulated data: Example qPCR.xlsx is real experimental data; Scenario 7 comes from a simulated proof-of-concept sheet.',
+        'Mean CT already averaged per sample in Example qPCR.xlsx (no raw technical replicates in the summary table).',
+        'Small sample size (n=5 per group), sensitive to dispersion (e.g., NR 5); basal variability in housekeeping CTs in Control (14.86 to 18.52 in 18s).',
+        'Sensitivity near alpha = 0.05 in Scenario 7 (p = 0.0586 vs. 0.0196) — method choice flips the decision.',
+        'Normalization to the control-group average (not to a single calibrator sample).',
+      ],
+      nextTitle: 'What to do next',
+      nextSteps: [
+        'Audit raw thermocycler triplicates (ΔCT < 0.5) and confirm outlier handling.',
+        'Validate in a larger cohort or with an orthogonal assay (protein/Western blot).',
+        'Report amplification efficiencies explicitly in the publication.',
+      ],
+      conditionsTitle: 'Data Verdict — service conditions',
+      conditions: [
+        '1 scoped dataset, delivery in 5 business days from receipt.',
+        'US$ 300 standard / US$ 240 founding price for the first 3 projects (in exchange for a short testimonial).',
+        '45-minute call to review findings + 1 round of adjustments.',
+        '100% refund if, within the first 24 hours of reviewing your files, I confirm the dataset does not have the minimum quality or structure to give you a solid verdict.',
+      ],
+      ctaText: 'Have preliminary results and need to know if your signal is real before publishing or presenting to investors?',
+      ctaButton: 'Data Verdict (US$ 240 — Founding price)',
+      sourceLabel: 'Data source',
+      sourceText: 'Damgaard, M. V., & Treebak, J. T. (2022). "Protocol for qPCR analysis that corrects for cDNA amplification efficiency" (Supplemental Data, CC BY 4.0, Mendeley Data, V1, DOI: 10.17632/ytbnp523n9.1). Associated protocol DOI: 10.1016/j.xpro.2022.101515.',
     },
 
     dataReview: {
@@ -319,42 +404,42 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
 
     process: {
-      tag: 'HOW IT WORKS',
-      title: 'A simple way to work together',
+      tag: 'HOW WE WORK',
+      title: 'How we work',
       subtitle:
-        'You explain your project, what you have, and what you need. I define the work clearly, analyze the data, and walk you through the results.',
+        'A short, clear process with a closed scope from day zero.',
       stepPrefix: 'Step',
       ndaNote:
-        'A mutual confidentiality agreement is available before sharing sensitive research files.',
-      ctaButton: 'Book a free call',
+        'Mutual NDA available. Non-sensitive data only.',
+      ctaButton: 'Reserve a spot',
       steps: [
         {
           number: 1,
-          time: 'Step 1',
-          title: 'You tell me about your project',
+          time: 'Day 0',
+          title: 'Filter & NDA (Day 0)',
           description:
-            'We discuss your project, your dataset, your questions, your goals, and the result you need.',
+            'You confirm the dataset contains no sensitive data, and we sign a confidentiality agreement if you need one.',
         },
         {
           number: 2,
-          time: 'Step 2',
-          title: 'We agree on the analysis',
+          time: 'Day 0–1',
+          title: 'Closed scope',
           description:
-            'I explain what can be done, what you will receive, how long it will take, and the final price.',
+            'We define the main comparison, sample size, and delivery criteria before starting.',
         },
         {
           number: 3,
-          time: 'Step 3',
-          title: 'I analyze and document the work',
+          time: 'Days 1–5',
+          title: 'QA audit (Days 1–5)',
           description:
-            'I work with the agreed data and prepare clear graphs, tables, notes, and a report when included.',
+            'I detect batch effects, outliers, and broken assumptions, and build the report with reproducible code.',
         },
         {
           number: 4,
-          time: 'Step 4',
-          title: 'We review the results together',
+          time: '45 min',
+          title: 'Executive close (45 min)',
           description:
-            'We meet to discuss the findings, answer questions, and identify possible next steps.',
+            'We review the findings together, apply 1 round of adjustments, and you decide the next step.',
         },
       ],
     },
@@ -392,19 +477,24 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
 
     about: {
-      title: 'About Aurum BioStudio',
-      text:
-        'Aurum BioStudio helps labs, researchers, and biotech teams make biological data easier to understand and use. I combine practical data skills with clear communication so you receive results you can actually work with.',
-      bullets: [
-        'Clear explanations and thoughtful analysis',
-        'Practical results for papers, presentations, and research decisions',
-        'Focused projects with a clear scope and timeline',
-      ],
+      title: "Hi, I'm Micaela.",
+      text: "I trained as a chemist and work as a software QA analyst, so my job is to find what doesn't add up before someone else does. I apply the same mindset to lab data: I look for where a result breaks, document it and explain it in plain language. My analyses are reproducible, and I work in English and Spanish.",
+      bullets: ['Chemistry background, QA discipline', 'Reproducible, documented analysis', 'Fixed scope, price and deadline'],
     },
 
     faq: {
       title: 'Frequently asked questions',
       items: [
+        {
+          question: 'What happens if my data has nothing actionable?',
+          answer:
+            'If within the first 24 hours I confirm the dataset lacks the minimum structure, I refund 100%. No specific result is promised.',
+        },
+        {
+          question: 'Do you work with clinical or patient data?',
+          answer:
+            'No. Non-sensitive, anonymized data only (bench, agro, environmental microbiome, QC). No clinical, patient, diagnostic, or identifiable data, and no regulatory sign-off.',
+        },
         {
           question: 'What types of data do you work with?',
           answer:
@@ -413,17 +503,17 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         {
           question: 'Do I need to send all of my raw files?',
           answer:
-            'Not necessarily. We decide what is needed based on the question and the type of analysis. You only share the relevant files and information required for the agreed work.',
+            'Not necessarily. We decide what is needed based on the question and the type of analysis. You only share the relevant non-sensitive files and information required for the agreed work. Never send clinical, patient, diagnostic, or identifiable data.',
         },
         {
           question: 'Can you work with our existing tools?',
           answer:
-            'Yes. We can discuss the tools and formats you already use, including Excel, CSV, R, Python, and other common research files.',
+            'Excel, CSV, R, Python, and standard research files. We confirm the format before starting.',
         },
         {
           question: 'Will I receive the code used for the analysis?',
           answer:
-            'This depends on the package and the agreed scope. If code is included, it will be organized and documented so the work is easier to review and continue.',
+            'Yes. Every project includes R/Python scripts and a short run note so your team can repeat the analysis.',
         },
         {
           question: 'Can you guarantee a specific scientific result?',
@@ -433,16 +523,26 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         {
           question: 'How are project prices calculated?',
           answer:
-            'The final price depends on the size and structure of the dataset, the type of analysis, the number of samples, and the outputs you need. You receive a clear proposal before any work begins.',
+            'Data Verdict: US$ 240 founding price (first 3 per month, in exchange for a short testimonial), then US$ 300. Larger projects are quoted individually.',
+        },
+        {
+          question: 'How do I pay, and when?',
+          answer:
+            'Payment is by invoice, in US dollars, before I start work on the Data Verdict. I accept Wise, PayPal and international bank transfer. For clients in Argentina, local bank transfer and Mercado Pago are also available.',
+        },
+        {
+          question: 'Where are you based, and can we work across time zones?',
+          answer:
+            "I'm based in Argentina (UTC−3) and work remotely with labs and teams in Argentina and abroad. Calls are scheduled in your time zone, and files are shared through an agreed channel. I work in English and Spanish.",
         },
       ],
     },
 
     contact: {
-      title: 'Ready to move your project forward?',
+      title: 'Reserve your founding spot',
       text:
-        'Book a free 20-minute call. Tell me about your project, what data you have, and what you need. I will tell you honestly whether I can help.',
-      button: 'Book a free call',
+        'I only review non-sensitive, anonymized data (bench R&D, agro, environmental microbiome, process QC). No clinical, patient, diagnostic, or identifiable data, and no regulatory sign-off.',
+      button: 'Reserve a spot',
       calendarUrl: CALENDAR_URL,
       calendarLinkLabel: 'Or pick a slot directly in my calendar',
       note:
@@ -453,35 +553,42 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
 
     contactModal: {
       closeBtn: 'Close',
-      title: 'Tell me about your project',
+      title: 'Reserve your spot',
       subtitle:
-        'Share a short description of your project, research question, available data, or upcoming deadline.',
+        'Send a short description and I’ll reply to your work email.',
       emailLabel: 'Email directly',
       copyEmail: 'Copy email',
       copiedEmail: 'Copied!',
-      formTitle: 'Quick inquiry',
-      formHint: 'Fill in the fields and I’ll reply to your email.',
+      formTitle: 'Reserve a spot',
+      formHint: '4 fields. No files or sensitive data in this form.',
       requiredNote: 'Fields marked * are required.',
-      nameLabel: 'Name or institution',
-      namePlaceholder: 'Your name or lab/company name',
-      emailFieldLabel: 'Your email',
-      emailPlaceholder: 'you@example.com',
-      messageLabel: 'What project or analysis do you need help with?',
+      nameLabel: 'Name / Team or Laboratory',
+      namePlaceholder: 'Your name or lab/team name',
+      emailFieldLabel: 'Work email',
+      emailPlaceholder: 'you@lab.com',
+      serviceInterestLabel: 'Option',
+      serviceOptions: [
+        { value: 'data-verdict', label: 'Founding spot — Data Verdict (US$ 240)' },
+        { value: 'custom', label: 'Larger / custom project' },
+      ],
+      messageLabel: 'What result do you want to validate, or what do you fear is failing in your dataset? (1–2 lines)',
       messagePlaceholder:
-        'Briefly describe your project, research question, available data, or deadline.',
-      sendBtn: 'Send inquiry',
+        'Briefly describe the result or concern. Do not include sensitive data.',
+      consentLabel:
+        'I confirm that the data to be reviewed are NON-SENSITIVE and contain no clinical, diagnostic, or personally identifiable information.',
+      sendBtn: 'Send request',
       sendingBtn: 'Sending…',
-      successMessage: 'Your inquiry was sent. Thank you for reaching out.',
+      successMessage: 'Your request was sent. Thank you for reaching out.',
       errorMessage:
-        'We couldn’t send your inquiry. Please try again or email aurum.biostudio@gmail.com.',
+        'We couldn’t send your request. Please try again or email aurum.biostudio@gmail.com.',
       uncertainMessage:
-        'We couldn’t confirm whether your inquiry was sent. Please email aurum.biostudio@gmail.com to make sure.',
+        'We couldn’t confirm whether your request was sent. Please email aurum.biostudio@gmail.com to make sure.',
       emailValidationError: 'Enter a valid email address.',
-      messageValidationError: 'Write a message.',
+      messageValidationError: 'Write a short message.',
+      consentValidationError: 'You must confirm the data are non-sensitive.',
       privacyNote:
-        'Use this form for a general description. Do not include patients’ personal data, experimental files, or confidential information.',
-      formspreeNote: 'Inquiries are processed through Formspree.',
-      serviceInterestLabel: 'Service of interest',
+        'Bench R&D, agro, environmental microbiome, and process QC only. No patients, clinical, diagnostic, or identifiable data.',
+      formspreeNote: 'Requests are processed through Formspree.',
     },
 
     deliverables: {
@@ -598,7 +705,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     nav: {
       brand: 'Aurum BioStudio',
       subbrand: 'Análisis claro de datos biológicos',
-      badge: 'Explicaciones claras y resultados prácticos',
+      badge: 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH) · 3 CUPOS FUNDADOR / MES',
       home: 'Inicio',
       whatIDo: 'Qué hago',
       services: 'Servicios',
@@ -606,60 +713,68 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       about: 'Sobre mí',
       faq: 'Preguntas frecuentes',
       contact: 'Contacto',
-      bookCall: 'Agendá una llamada',
+      bookCall: 'Reservar cupo',
       docsBtn: 'Entregables de ejemplo',
     },
 
     hero: {
-      eyebrow: 'PARA LABORATORIOS, STARTUPS E INVESTIGADORES',
-      title: 'Convertí datos biológicos en resultados claros.',
-      titleHighlight:
-        'Y me encargo de tu análisis, de principio a fin.',
-      subtitle:
-        'Ayudo a laboratorios de investigación y equipos biotech a analizar sus datos, crear visualizaciones claras y entender qué hacer después. Sin reportes interminables, solo resultados que realmente podés usar.',
-      ctaButton: 'Contame sobre tu proyecto',
-      ctaNote: 'Llamada gratuita. Sin compromiso.',
+      eyebrow: 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH) · 3 CUPOS FUNDADOR / MES',
+      title: '¿Tu resultado es señal real o un falso positivo?',
+      titleHighlight: '',
+      subtitle: 'Reviso tus datos biológicos no sensibles con mirada de QA en 5 días hábiles: separo ruido de señal, documento sesgos y te digo qué hacer antes de repetir ensayos, defender ante inversores o enviar un paper.',
+      ctaButton: 'Reservar cupo fundador — US$ 240',
+      ctaNote: 'Garantía de viabilidad en 24 h (devolución del 100% si no hay base mínima) · NDA disponible · Sin datos clínicos ni identificables',
     },
 
     whatIDo: {
-      tag: 'EN QUÉ TE PUEDO AYUDAR',
-      title: 'Ayuda clara para trabajar con datos biológicos',
+      tag: 'LO QUE RECIBÍS',
+      title: 'Entregables claros y defendibles',
       intro:
-        'Te ayudo a entender tus datos, responder preguntas concretas y convertir los resultados en gráficos, tablas y reportes útiles.',
+        'Una auditoría de alcance cerrado para darte una respuesta clara y próximos pasos concretos.',
       items: [
         {
-          id: 'review',
-          title: 'Revisión de datos',
+          id: 'verdict',
+          title: 'Veredicto defendible',
           description:
-            'Una primera mirada a tu dataset, tus preguntas y la mejor forma de abordar el análisis.',
+            'Señal real, falso positivo/sesgo o ruido, con recomendación concreta sobre qué hacer después.',
         },
         {
-          id: 'analysis',
-          title: 'Análisis de datos',
+          id: 'figures',
+          title: 'Figuras listas para defender',
           description:
-            'Exploración, limpieza y análisis estadístico según los objetivos de tu proyecto.',
+            '3 a 5 gráficos reproducibles en alta resolución listos para paper, reporte técnico o presentación.',
         },
         {
-          id: 'visualization',
-          title: 'Visualizaciones claras',
+          id: 'code',
+          title: 'Código sin caja negra',
           description:
-            'Gráficos y tablas que ayudan a tu equipo a ver patrones y comunicar resultados.',
-        },
-        {
-          id: 'reporting',
-          title: 'Reportes y próximos pasos',
-          description:
-            'Una explicación breve de lo que se hizo, qué muestran los resultados y qué podría seguir.',
+            'Scripts limpios (R/Python) y resumen en lenguaje práctico para que tu equipo pueda repetir el análisis.',
         },
       ],
     },
 
     services: {
-      tag: 'SERVICIOS Y PRECIOS',
-      title: 'Elegí el apoyo que necesita tu proyecto',
+      tag: 'EL SERVICIO',
+      title: 'Veredicto de datos',
       intro:
-        'Elegí el nivel de apoyo que mejor se adapta a tu proyecto. Definimos el alcance, los tiempos y los entregables antes de comenzar.',
+        'Alcance cerrado, precio cerrado, plazo cerrado.',
       packages: [
+        {
+          id: 'data-verdict',
+          title: 'Veredicto de datos',
+          description: '¿Tu resultado es señal real o un falso positivo? Evitá enviar un paper, repetir experimentos o presentar ante inversores basándote en un falso positivo o un sesgo técnico de tus datos.',
+          price: 'US$ 240',
+          timeline: 'Entrega en 5 días hábiles desde la recepción de los archivos',
+          features: [
+            '1 dataset acotado (1 experimento o comparación principal, hasta 50 muestras)',
+            'Veredicto claro: señal real, falso positivo/sesgo o ruido',
+            '3 a 5 figuras reproducibles listas para paper o presentación',
+            'Lista de riesgos: sesgos, batch effects y límites de tus datos',
+            'Llamada de 45 minutos para revisar hallazgos (incluye 1 ronda de ajuste)',
+            'Garantía de viabilidad en 24 h: devolución del 100% si al revisar los archivos confirmo que el dataset no tiene la estructura mínima para darte un veredicto sólido.',
+          ],
+          ctaText: 'Pedir cupo fundador (quedan 3/3 este mes)',
+        },
         {
           id: 'data-review',
           title: 'Revisión de datos',
@@ -708,7 +823,84 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         },
       ],
       note:
-        'Los precios son iniciales. El precio final depende del dataset, la cantidad de muestras, el tipo de análisis y los entregables necesarios.',
+        'Alcance: un dataset, hasta [N] muestras. Los proyectos más grandes se cotizan aparte.',
+    },
+
+    caseStudy: {
+      tag: 'AUDITORÍA DE EJEMPLO #01',
+      title: 'Veredicto de Datos: ¿Señal biológica real o sesgo de eficiencia en qPCR?',
+      badge: 'CASO DEMOSTRATIVO · DATASET PÚBLICO (CC BY 4.0)',
+      neutralNote: 'Dataset de referencia pública (CC BY 4.0) — Damgaard & Treebak, Universidad de Copenhague (Example qPCR.xlsx). Demostración de sensibilidad metodológica.',
+      contextTitle: 'El problema auditado',
+      contextItems: [
+        'Dataset: 10 muestras experimentales (Control n=5 vs. NR n=5), evaluando el gen de interés Nmrk2 normalizado contra la media geométrica de dos genes de referencia (18s y Gapdh).',
+        'Pregunta crítica: ¿Se sostiene la caída de expresión de Nmrk2 al corregir por las eficiencias reales de amplificación (Amp. F: 18s = 2.062, Gapdh = 1.942, Nmrk2 = 1.975) frente al método clásico que asume eficiencia perfecta (E = 2.0)?',
+        'También se revisó un escenario simulado: "Scenario 7 - All qPCR imperfect" (Proof of concept.xlsx), con 2 genes de referencia y eficiencias imperfectas AF = 1.7569, 1.8271 y 2.3051, n = 4 por grupo.',
+      ],
+      verdictTitle: 'Veredicto ejecutivo',
+      verdictBadge: 'SEÑAL ROBUSTA',
+      verdictText: 'En Example qPCR.xlsx la reducción de Nmrk2 en el grupo NR es una señal consistente y robusta a la elección del método, no un sesgo de eficiencia (NR/Control = 0.28x en ambos métodos). En Scenario 7 (simulado), asumir AF = 2.0 infla la varianza y da p = 0.0586, mientras que el protocolo ajustado recupera p = 0.0196.',
+      comparisonTitle: 'Comparación lado a lado (Example qPCR.xlsx)',
+      comparisonHeaders: ['Método', 'Control (media ± DE)', 'NR (media ± DE)', 'Fold-change', 'Estadística'],
+      comparisonRows: [
+        ['Clásico (E = 2.0)', '0.00451 (±0.00132)', '0.00126 (±0.00060)', '0.28x (log2FC = -1.84)', 'Welch t-test p = 0.0030 · Mann-Whitney p = 0.0079'],
+        ['Ajustado (Amp. F real)', '0.00597 (±0.00171)', '0.00170 (±0.00081)', '0.28x (log2FC = -1.81)', 'Welch t-test p = 0.0027 · Mann-Whitney p = 0.0079'],
+      ],
+      decisionLabel: 'Decisión accionable',
+      decisionText: 'Se puede avanzar con confianza en la dirección del efecto biológico, evitando tanto falsas alarmas como descartar un hallazgo válido por dudas metodológicas.',
+      figuresTitle: 'Visualización del análisis (5 gráficos reproducibles)',
+      accordionSummary: 'Ver setup auditado, riesgos documentados y próximos pasos',
+      expandFigure: 'Ampliar figura',
+      closeLightbox: 'Cerrar',
+      previousFigure: 'Figura anterior',
+      nextFigure: 'Figura siguiente',
+      methodologyTitle: 'Detalles metodológicos',
+      figures: [
+        { src: '/cases/veredicto_fig1_curva_eficiencias.png', alt: 'Curva estándar y eficiencias de amplificación de 18s, Gapdh y Nmrk2', caption: 'Fig 1 — Curva estándar y eficiencias de amplificación (Amp. F): 18s = 2.0618, Gapdh = 1.9424, Nmrk2 = 1.9755 (6 diluciones 1:2, triplicados).', tabLabel: 'Fig 1 · Curva estándar', shortCaption: 'Curvas estándar y eficiencias reales de 18s, Gapdh y Nmrk2.' },
+        { src: '/cases/veredicto_fig2_experimental_comparacion.png', alt: 'Comparación experimental método clásico vs ajustado', caption: 'Fig 2 — Comparación experimental (Example qPCR.xlsx): expresión normalizada por método (Clásico E=2.0 vs. Ajustado Amp. F real), Control vs. NR.', tabLabel: 'Fig 2 · Comparación experimental', shortCaption: 'Normalización clásica vs. ajustada por eficiencia real, Control vs. NR.' },
+        { src: '/cases/veredicto_fig3_delta_muestras.png', alt: 'Delta por muestra entre métodos', caption: 'Fig 3 — Diferencia por muestra (n=10): cuánto se desplaza cada muestra al corregir por eficiencias reales.', tabLabel: 'Fig 3 · Desplazamiento por muestra', shortCaption: 'Desplazamiento por muestra al corregir por eficiencia real.' },
+        { src: '/cases/veredicto_fig4_scenario7_pvalor.png', alt: 'Scenario 7 comparación de p-valor clásico vs ajustado', caption: 'Fig 4 — Scenario 7 (simulado, "All qPCR imperfect"): asumir AF = 2.0 infla la varianza (p = 0.0586); el protocolo ajustado recupera p = 0.0196.', tabLabel: 'Fig 4 · Varianza Scenario 7', shortCaption: 'Scenario 7: asumir AF = 2.0 infla la varianza y cambia el p-valor.' },
+        { src: '/cases/veredicto_fig5_scenario7_muestras.png', alt: 'Scenario 7 valores por muestra clásico vs ajustado', caption: 'Fig 5 — Valores por muestra en Scenario 7 (n=4 por grupo), clásico vs. ajustado, mostrando la inflación de varianza bajo AF = 2.0.', tabLabel: 'Fig 5 · Muestras Scenario 7', shortCaption: 'Scenario 7 por muestra: el método ajustado reduce la dispersión.' },
+      ],
+      tableToggle: 'Ver tabla de muestras (n=10)',
+      tableHeaders: ['Muestra', '18s (CT)', 'Gapdh (CT)', 'Nmrk2 (CT)', 'Clásica', 'Ajustada'],
+      tableRows: [
+        ['Control 1', '15.89', '20.06', '26.55', '0.0026', '0.0035'],
+        ['Control 2', '14.86', '18.24', '24.17', '0.0051', '0.0066'],
+        ['Control 3', '18.52', '22.22', '27.91', '0.0054', '0.0073'],
+        ['Control 4', '15.20', '18.33', '24.20', '0.0058', '0.0075'],
+        ['Control 5', '18.29', '21.18', '27.83', '0.0037', '0.0050'],
+        ['NR 1', '16.75', '20.53', '28.69', '0.0009', '0.0013'],
+        ['NR 2', '16.14', '19.56', '27.99', '0.0009', '0.0012'],
+        ['NR 3', '14.85', '18.51', '26.82', '0.0009', '0.0012'],
+        ['NR 4', '16.22', '19.38', '27.40', '0.0013', '0.0017'],
+        ['NR 5', '16.97', '20.07', '27.30', '0.0023', '0.0031'],
+      ],
+      risksTitle: 'Riesgos documentados',
+      risks: [
+        'Mezcla de datos experimentales y simulados: Example qPCR.xlsx es dato experimental real; Scenario 7 proviene de una hoja de prueba de concepto simulada.',
+        'Mean CT ya promediado por muestra en Example qPCR.xlsx (sin réplicas técnicas individuales en la tabla resumen).',
+        'Tamaño muestral acotado (n=5 por grupo), sensible a dispersión (ej. NR 5); variabilidad basal en CT de genes housekeeping en Control (14.86 a 18.52 en 18s).',
+        'Sensibilidad cerca de alfa = 0.05 en Scenario 7 (p = 0.0586 vs. 0.0196): la elección del método cambia la decisión.',
+        'Normalización al promedio del grupo control (no a una única muestra calibradora).',
+      ],
+      nextTitle: 'Qué hacer después',
+      nextSteps: [
+        'Auditar triplicados crudos del termociclador (ΔCT < 0.5) y confirmar manejo de outliers.',
+        'Validar en una cohorte ampliada o con un ensayo ortogonal (proteína/Western blot).',
+        'Reportar explícitamente las eficiencias de amplificación en la publicación.',
+      ],
+      conditionsTitle: 'Veredicto de datos — condiciones del servicio',
+      conditions: [
+        '1 dataset acotado, entrega en 5 días hábiles desde la recepción.',
+        'US$ 300 estándar / US$ 240 precio fundador para los primeros 3 proyectos (a cambio de un testimonio breve).',
+        'Llamada de 45 minutos para revisar los hallazgos + 1 ronda de ajuste.',
+        'Garantía de devolución del 100% si dentro de las primeras 24 horas de revisar los archivos se confirma que no tienen la calidad o estructura mínima para un veredicto sólido.',
+      ],
+      ctaText: '¿Tenés resultados preliminares y necesitás saber si tu señal es real antes de publicar o presentar a inversores?',
+      ctaButton: 'Veredicto de datos (US$ 240 — Precio Fundador)',
+      sourceLabel: 'Fuente de datos',
+      sourceText: 'Damgaard, M. V., & Treebak, J. T. (2022). "Protocol for qPCR analysis that corrects for cDNA amplification efficiency" (Supplemental Data, CC BY 4.0, Mendeley Data, V1, DOI: 10.17632/ytbnp523n9.1). Protocolo asociado DOI: 10.1016/j.xpro.2022.101515.',
     },
 
     dataReview: {
@@ -911,41 +1103,41 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
 
     process: {
       tag: 'CÓMO TRABAJAMOS',
-      title: 'Una forma simple de trabajar juntos',
+      title: 'Cómo trabajamos',
       subtitle:
-        'Me contás sobre tu proyecto, qué tenés y qué necesitás. Defino el trabajo con claridad, analizo los datos y revisamos juntos los resultados.',
+        'Un proceso corto y claro, con alcance cerrado desde el día cero.',
       stepPrefix: 'Paso',
       ndaNote:
-        'Podemos firmar un acuerdo de confidencialidad antes de compartir archivos sensibles de investigación.',
-      ctaButton: 'Agendá una llamada gratuita',
+        'NDA mutuo disponible. Solo datos no sensibles.',
+      ctaButton: 'Reservar cupo',
       steps: [
         {
           number: 1,
-          time: 'Paso 1',
-          title: 'Me contás sobre tu proyecto',
+          time: 'Día 0',
+          title: 'Filtro y NDA (Día 0)',
           description:
-            'Hablamos sobre tu proyecto, tu dataset, tus dudas, tus objetivos y el resultado que necesitás.',
+            'Confirmás que el dataset no contiene datos sensibles y firmamos acuerdo de confidencialidad si lo necesitás.',
         },
         {
           number: 2,
-          time: 'Paso 2',
-          title: 'Acordamos el análisis',
+          time: 'Día 0–1',
+          title: 'Alcance cerrado',
           description:
-            'Te explico qué se puede hacer, qué vas a recibir, cuánto tiempo llevará y cuál será el precio final.',
+            'Definimos la comparación principal, el tamaño de muestra y el criterio de entrega antes de iniciar.',
         },
         {
           number: 3,
-          time: 'Paso 3',
-          title: 'Analizo y documento el trabajo',
+          time: 'Días 1–5',
+          title: 'Auditoría QA (Días 1–5)',
           description:
-            'Trabajo con los datos acordados y preparo gráficos, tablas, notas y un reporte cuando corresponda.',
+            'Detecto batch effects, outliers, supuestos rotos y armo el reporte con código reproducible.',
         },
         {
           number: 4,
-          time: 'Paso 4',
-          title: 'Revisamos juntos los resultados',
+          time: '45 min',
+          title: 'Cierre ejecutivo (45 min)',
           description:
-            'Nos reunimos para conversar sobre los hallazgos, responder preguntas y pensar posibles próximos pasos.',
+            'Revisamos juntos los hallazgos, aplicamos 1 ronda de ajuste y decidís el siguiente paso.',
         },
       ],
     },
@@ -983,19 +1175,24 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
 
     about: {
-      title: 'Sobre Aurum BioStudio',
-      text:
-        'Aurum BioStudio ayuda a laboratorios, investigadores y pequeños equipos biotech a hacer que sus datos biológicos sean más fáciles de entender y usar. Combino habilidades prácticas de análisis con una comunicación clara para que recibas resultados con los que realmente puedas trabajar.',
-      bullets: [
-        'Explicaciones claras y análisis cuidadoso',
-        'Resultados prácticos para papers, presentaciones y decisiones de investigación',
-        'Proyectos enfocados, con alcance y tiempos claros',
-      ],
+      title: 'Hola, soy Micaela.',
+      text: 'Me formé como química y trabajo como analista de QA de software, así que mi oficio es encontrar lo que no cierra antes de que lo vea otro. Aplico esa misma mirada a datos de laboratorio: busco dónde se rompe un resultado, lo documento y te lo explico en lenguaje claro. Mis análisis son reproducibles y trabajo en inglés y español.',
+      bullets: ['Formación en química, disciplina de QA', 'Análisis reproducible y documentado', 'Alcance, precio y plazo cerrados'],
     },
 
     faq: {
       title: 'Preguntas frecuentes',
       items: [
+        {
+          question: '¿Qué pasa si mis datos no tienen nada accionable?',
+          answer:
+            'Si en las primeras 24 horas confirmo que el dataset no tiene la estructura mínima, te devuelvo el 100%. No prometo un resultado específico.',
+        },
+        {
+          question: '¿Trabajás con datos clínicos o de pacientes?',
+          answer:
+            'No. Solo datos no sensibles y anonimizados (bench, agro, microbioma ambiental, control de calidad). Nada de datos clínicos, pacientes, diagnósticos ni identificables, y sin firma regulatoria.',
+        },
         {
           question: '¿Con qué tipo de datos trabajás?',
           answer:
@@ -1004,17 +1201,17 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         {
           question: '¿Necesito enviarte todos mis archivos crudos?',
           answer:
-            'No necesariamente. Definimos qué hace falta según la pregunta y el tipo de análisis. Solo compartís los archivos y la información relevantes para el trabajo acordado.',
+            'No necesariamente. Definimos qué hace falta según la pregunta y el tipo de análisis. Solo compartís los archivos no sensibles y la información relevantes para el trabajo acordado. Nunca envíes datos clínicos, de pacientes, diagnósticos ni identificables.',
         },
         {
           question: '¿Podés trabajar con las herramientas que ya usamos?',
           answer:
-            'Sí. Podemos conversar sobre las herramientas y formatos que ya utilizan, como Excel, CSV, R, Python y otros archivos habituales de investigación.',
+            'Excel, CSV, R, Python y archivos habituales de investigación. Confirmamos el formato antes de empezar.',
         },
         {
           question: '¿Voy a recibir el código usado para el análisis?',
           answer:
-            'Depende del paquete y del alcance acordado. Si el código está incluido, va a estar organizado y documentado para que sea más fácil revisarlo y continuar el trabajo.',
+            'Sí. Cada proyecto incluye scripts en R/Python y una nota breve para ejecutarlos, así tu equipo puede repetir el análisis.',
         },
         {
           question: '¿Podés garantizar un resultado científico específico?',
@@ -1024,16 +1221,26 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
         {
           question: '¿Cómo se calcula el precio del proyecto?',
           answer:
-            'El precio final depende del tamaño y la estructura del dataset, el tipo de análisis, la cantidad de muestras y los resultados que necesitás. Recibís una propuesta clara antes de comenzar.',
+            'Veredicto de datos: US$ 240 precio fundador (primeros 3 por mes, a cambio de un testimonio breve) y luego US$ 300. Proyectos más grandes se cotizan aparte.',
+        },
+        {
+          question: '¿Cómo y cuándo se paga?',
+          answer:
+            'El pago es por factura, en dólares, antes de que empiece a trabajar en el Veredicto de datos. Acepto Wise, PayPal y transferencia bancaria internacional. Para clientes en Argentina también hay transferencia bancaria local y Mercado Pago.',
+        },
+        {
+          question: '¿Dónde estás y podemos trabajar en distintas zonas horarias?',
+          answer:
+            'Estoy en Argentina (UTC−3) y trabajo de forma remota con laboratorios y equipos de Argentina y del exterior. Las llamadas se agendan en tu zona horaria y los archivos se comparten por un canal acordado. Trabajo en español e inglés.',
         },
       ],
     },
 
     contact: {
-      title: '¿Listo para avanzar con tu proyecto?',
+      title: 'Reservá tu cupo fundador',
       text:
-        'Agendá una llamada gratuita de 20 minutos. Contame sobre tu proyecto, qué datos tenés y qué necesitás, y te voy a decir con honestidad si puedo ayudarte.',
-      button: 'Agendá una llamada gratuita',
+        'Solo reviso datos no sensibles y anonimizados (I+D de bench, agro, microbioma ambiental y control de calidad de procesos). No acepto datos clínicos, de pacientes, diagnósticos ni información identificable, ni ofrezco firma regulatoria.',
+      button: 'Reservar cupo',
       calendarUrl: CALENDAR_URL,
       calendarLinkLabel: 'O elegí un horario directo en mi calendario',
       note:
@@ -1044,36 +1251,43 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
 
     contactModal: {
       closeBtn: 'Cerrar',
-      title: 'Contame sobre tu proyecto',
+      title: 'Reservá tu cupo',
       subtitle:
-        'Compartí una breve descripción de tu proyecto, tu pregunta de investigación, los datos disponibles o tu próximo plazo.',
+        'Enviá una descripción breve y te respondo a tu email laboral.',
       emailLabel: 'Escribir directamente',
       copyEmail: 'Copiar email',
       copiedEmail: '¡Copiado!',
-      formTitle: 'Consulta rápida',
-      formHint: 'Completá los campos y te respondo a tu email.',
+      formTitle: 'Reservar cupo',
+      formHint: '4 campos. No subas archivos ni datos sensibles en este formulario.',
       requiredNote: 'Los campos con * son obligatorios.',
-      nameLabel: 'Nombre o institución',
-      namePlaceholder: 'Tu nombre o el de tu laboratorio/empresa',
-      emailFieldLabel: 'Tu email',
-      emailPlaceholder: 'tu@ejemplo.com',
-      messageLabel: '¿En qué proyecto o análisis necesitás ayuda?',
+      nameLabel: 'Nombre / Equipo o Laboratorio',
+      namePlaceholder: 'Tu nombre o el de tu equipo/laboratorio',
+      emailFieldLabel: 'Email laboral',
+      emailPlaceholder: 'tu@laboratorio.com',
+      serviceInterestLabel: 'Opción',
+      serviceOptions: [
+        { value: 'data-verdict', label: 'Cupo Fundador — Veredicto de datos (US$ 240)' },
+        { value: 'custom', label: 'Proyecto ampliado / A medida' },
+      ],
+      messageLabel: '¿Qué resultado querés validar o qué te preocupa que esté fallando en tu dataset? (1–2 líneas)',
       messagePlaceholder:
-        'Describí brevemente tu proyecto, pregunta de investigación, datos disponibles o plazo.',
-      sendBtn: 'Enviar consulta',
+        'Describí brevemente el resultado o la preocupación. No incluyas datos sensibles.',
+      consentLabel:
+        'Confirmo que los datos a revisar son NO sensibles y NO contienen información clínica, diagnóstica ni datos personales identificables',
+      sendBtn: 'Enviar solicitud',
       sendingBtn: 'Enviando…',
       successMessage:
-        'Tu consulta fue enviada. Gracias por contactarme.',
+        'Tu solicitud fue enviada. Gracias por contactarme.',
       errorMessage:
-        'No pudimos enviar tu consulta. Intentá nuevamente o escribime a aurum.biostudio@gmail.com.',
+        'No pudimos enviar tu solicitud. Intentá nuevamente o escribime a aurum.biostudio@gmail.com.',
       uncertainMessage:
-        'No pudimos confirmar si tu consulta se envió. Escribime a aurum.biostudio@gmail.com para asegurarte.',
+        'No pudimos confirmar si tu solicitud se envió. Escribime a aurum.biostudio@gmail.com para asegurarte.',
       emailValidationError: 'Ingresá un email válido.',
-      messageValidationError: 'Escribí un mensaje.',
+      messageValidationError: 'Escribí un mensaje breve.',
+      consentValidationError: 'Tenés que confirmar que los datos son no sensibles.',
       privacyNote:
-        'Usá este formulario para una descripción general. No incluyas datos personales de pacientes, archivos experimentales ni información confidencial.',
-      formspreeNote: 'Las consultas se procesan mediante Formspree.',
-      serviceInterestLabel: 'Servicio de interés',
+        'Solo I+D de bench, agro, microbioma ambiental y control de calidad de procesos. Sin pacientes, datos clínicos, diagnósticos ni identificables.',
+      formspreeNote: 'Las solicitudes se procesan mediante Formspree.',
     },
 
     deliverables: {

@@ -25,31 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
     }
   };
 
-  const previewCopy =
-    lang === 'en'
-      ? {
-          header: 'What you get: Clear & reproducible deliverables',
-          figuresTitle: 'Figures & Plots',
-          figuresText:
-            'High-resolution figures ready for publication or slide decks.',
-          summaryTitle: 'Plain Language Summary',
-          summaryText:
-            'Every number and p-value explained in practical terms.',
-          codeTitle: 'Reproducible Code',
-          codeText: 'Clean scripts so your lab can rerun the work anytime.',
-        }
-      : {
-          header: 'Lo que recibís: Entregables claros y reproducibles',
-          figuresTitle: 'Gráficos y figuras',
-          figuresText:
-            'Figuras en alta resolución listas para publicaciones o presentaciones.',
-          summaryTitle: 'Resumen en lenguaje claro',
-          summaryText:
-            'Cada número y p-valor explicado en términos prácticos.',
-          codeTitle: 'Código reproducible',
-          codeText:
-            'Scripts limpios para que tu equipo pueda repetir el trabajo.',
-        };
+  const whatYouGet = t.whatIDo.items;
 
   return (
     <section
@@ -66,10 +42,15 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
         </div>
 
         <h1 className="mx-auto max-w-4xl text-4xl font-serif font-medium leading-[1.1] tracking-tight text-[#3B5745] sm:text-5xl md:text-6xl lg:text-7xl">
-          {t.hero.title}{' '}
-          <span className="mt-1 block font-normal italic text-[#958965]">
-            {t.hero.titleHighlight}
-          </span>
+          {t.hero.title}
+          {t.hero.titleHighlight && (
+            <>
+              {' '}
+              <span className="mt-1 block font-normal italic text-[#958965]">
+                {t.hero.titleHighlight}
+              </span>
+            </>
+          )}
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl font-sans text-lg font-medium leading-relaxed text-[#827D75] sm:text-xl md:text-2xl">
@@ -104,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#255643]" />
               <span className="font-sans font-semibold text-[#827D75]">
-                {previewCopy.header}
+                {t.whatIDo.title}
               </span>
             </div>
 
@@ -120,11 +101,11 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                   className="h-4 w-4 text-[#255643]"
                   aria-hidden="true"
                 />
-                <span>{previewCopy.figuresTitle}</span>
+                <span>{whatYouGet[0]?.title}</span>
               </div>
 
               <p className="font-sans text-base leading-relaxed text-[#827D75]">
-                {previewCopy.figuresText}
+                {whatYouGet[0]?.description}
               </p>
             </div>
 
@@ -134,11 +115,11 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                   className="h-4 w-4 text-[#255643]"
                   aria-hidden="true"
                 />
-                <span>{previewCopy.summaryTitle}</span>
+                <span>{whatYouGet[1]?.title}</span>
               </div>
 
               <p className="font-sans text-base leading-relaxed text-[#827D75]">
-                {previewCopy.summaryText}
+                {whatYouGet[1]?.description}
               </p>
             </div>
 
@@ -148,11 +129,11 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                   className="h-4 w-4 text-[#255643]"
                   aria-hidden="true"
                 />
-                <span>{previewCopy.codeTitle}</span>
+                <span>{whatYouGet[2]?.title}</span>
               </div>
 
               <p className="font-sans text-base leading-relaxed text-[#827D75]">
-                {previewCopy.codeText}
+                {whatYouGet[2]?.description}
               </p>
             </div>
           </div>

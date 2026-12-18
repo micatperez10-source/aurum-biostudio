@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
+import { CaseStudySection } from './components/CaseStudySection';
 import { AboutSection } from './components/AboutSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
@@ -19,6 +20,11 @@ import { Language } from './types';
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    if (urlLang === 'en' || urlLang === 'es') {
+      return urlLang;
+    }
+
     const saved = localStorage.getItem('aurum_biostudio_lang');
 
     if (saved === 'en' || saved === 'es') {
@@ -162,7 +168,13 @@ export default function App() {
           lang={lang}
           onOpenDataReview={handleOpenDataReview}
           onOpenAnalysisReport={handleOpenAnalysisReport}
+          onContactService={handleOpenContactForService}
           onOpenOngoingSupport={handleOpenOngoingSupport}
+        />
+
+        <CaseStudySection
+          lang={lang}
+          onContactService={handleOpenContactForService}
         />
 
         {/* TEMPORALMENTE OCULTO - ENTREGABLES no listo todavía. Descomentar cuando esté listo.

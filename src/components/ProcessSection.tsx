@@ -22,7 +22,6 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({
   onOpenDocs,
 }) => {
   const t = TRANSLATIONS[lang].process;
-  const calendarUrl = TRANSLATIONS[lang].contact.calendarUrl;
 
   // TEMPORALMENTE OCULTO - ENTREGABLES no listo todavía. Descomentar cuando esté listo.
   // const viewDeliverablesLabel =
@@ -115,12 +114,6 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({
                   </span>
                 </div>
 
-                <div className="mb-2 flex items-center gap-2">
-                    <span className="font-serif whitespace-nowrap text-sm font-extrabold uppercase tracking-wider text-[#255643]">
-                    {t.stepPrefix} {step.number}
-                  </span>
-                </div>
-
                 <h3 className="font-serif text-xl font-bold text-[#3B5745]">
                   {step.title}
                 </h3>
@@ -137,7 +130,11 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({
                     aria-hidden="true"
                   />
 
-                  <span>{t.ndaNote}</span>
+                  <span>
+                    {lang === 'en'
+                      ? 'Mutual NDA available. Non-sensitive data only.'
+                      : 'NDA mutuo disponible. Solo datos no sensibles.'}
+                  </span>
                 </div>
               )}
             </article>
@@ -145,10 +142,12 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={calendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('contact');
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
             className="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#255643] px-7 py-3.5 text-base font-bold text-white shadow-sm transition-colors hover:brightness-110 sm:w-auto"
           >
             <span>{t.ctaButton}</span>
@@ -157,7 +156,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({
               className="h-4 w-4 shrink-0 text-[#958965]"
               aria-hidden="true"
             />
-          </a>
+          </button>
 
           {/* TEMPORALMENTE OCULTO - ENTREGABLES no listo todavía. Descomentar cuando esté listo.
           <button

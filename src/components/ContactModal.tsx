@@ -4,11 +4,10 @@ import {
   Copy,
   Check,
   Send,
-  ShieldCheck,
   Sparkles,
-  Calendar,
   AlertCircle,
   CheckCircle2,
+  ShieldCheck,
   Info,
   Loader2,
 } from 'lucide-react';
@@ -16,7 +15,6 @@ import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import {
   CONTACT_EMAIL,
-  CALENDAR_URL,
   FORMSPREE_ENDPOINT,
   buildPlainMailto,
 } from '../data/contact';
@@ -34,6 +32,7 @@ type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error' | 'uncertain';
 interface FieldErrors {
   email?: string;
   message?: string;
+  consent?: string;
 }
 
 interface FormspreeResponse {
@@ -53,6 +52,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   const [nameCompany, setNameCompany] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [selectedService, setSelectedService] = useState('data-verdict');
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [announcement, setAnnouncement] = useState('');
@@ -67,12 +68,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   const translations = TRANSLATIONS[lang];
   const t = translations.contactModal;
   const targetEmail = CONTACT_EMAIL;
-  const calendarLinkLabel = translations.contact.calendarLinkLabel;
-  const serviceName = serviceInterestId
-    ? translations.services.packages.find(
-        (pkg) => pkg.id === serviceInterestId,
-      )?.title
-    : undefined;
   const isSubmitting = status === 'submitting';
 
   useModalA11y({
@@ -88,7 +83,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     setFieldErrors({});
     setAnnouncement('');
     setCopied(false);
-  }, [isOpen]);
+    setSelectedService(
+      serviceInterestId === 'custom' ? 'custom' : 'data-verdict',
+    );
+    setConsent(false);
+  }, [isOpen, serviceInterestId]);
 
   useEffect(
     () => () => {
@@ -134,6 +133,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
     const nextErrors: FieldErrors = {};
 
+    if (!consent) {
+      nextErrors.consent = t.consentValidationError;
+    }
+
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
       nextErrors.email = t.emailValidationError;
     }
@@ -142,11 +145,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
       nextErrors.message = t.messageValidationError;
     }
 
-    if (nextErrors.email || nextErrors.message) {
+    if (nextErrors.email || nextErrors.message || nextErrors.consent) {
       setFieldErrors(nextErrors);
       setStatus('idle');
       setAnnouncement(
-        [nextErrors.email, nextErrors.message].filter(Boolean).join(' '),
+        [nextErrors.email, nextErrors.message, nextErrors.consent]
+          .filter(Boolean)
+          .join(' '),
       );
 
       if (nextErrors.email) {
@@ -169,9 +174,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     formData.append('email', trimmedEmail);
     formData.append('message', trimmedMessage);
 
-    if (serviceName) {
-      formData.append('service', serviceName);
-    }
+    const selectedOption = t.serviceOptions.find(
+      (option) => option.value === selectedService,
+    );
+    formData.append(
+      'service',
+      selectedOption?.label ?? t.serviceOptions[0]?.label ?? '',
+    );
+    formData.append('data_confirmation', consent ? 'yes' : 'no');
 
     const honeypot = formRef.current?.querySelector<HTMLInputElement>(
       'input[name="_gotcha"]',
@@ -207,6 +217,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         setNameCompany('');
         setEmail('');
         setMessage('');
+        setConsent(false);
         setFieldErrors({});
         setStatus('success');
         setAnnouncement(t.successMessage);
@@ -300,12 +311,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             {t.subtitle}
           </p>
 
-          {serviceName && (
-            <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-[#255643] bg-[#E6E4DF]/60 px-3.5 py-1.5 text-sm font-semibold text-[#255643]">
-              <span>{t.serviceInterestLabel}:</span>
-              <span>{serviceName}</span>
-            </div>
-          )}
         </div>
 
         <div className="mt-6 rounded-xl border border-[#E6E4DF] bg-[#DDD6C9] p-5">
@@ -339,16 +344,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </button>
           </div>
 
-          <a
-            href={CALENDAR_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-serif mt-4 inline-flex items-center gap-1.5 text-base font-semibold text-[#255643] hover:underline"
-          >
-            <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
-
-            <span>{calendarLinkLabel}</span>
-          </a>
         </div>
 
         {status === 'success' ? (
@@ -422,6 +417,35 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   placeholder={t.namePlaceholder}
                   className="w-full rounded-xl border border-[#BFA690]/50 bg-[#DDD6C9] px-3.5 py-3 text-base text-[#807D75] placeholder-[#958965] transition-colors hover:border-[#BFA690] focus:border-[#255643] focus:bg-[#DDD6C9] focus:outline-none focus:ring-2 focus:ring-[#255643]/15"
                 />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="modal-service"
+                  className="mb-1.5 block text-base font-semibold text-[#3B5745]"
+                >
+                  {t.serviceInterestLabel}
+                  <span
+                    className="ml-0.5 text-[#8B3A2E]"
+                    aria-hidden="true"
+                  >
+                    *
+                  </span>
+                </label>
+
+                <select
+                  id="modal-service"
+                  name="service"
+                  value={selectedService}
+                  onChange={(event) => setSelectedService(event.target.value)}
+                  className="w-full rounded-xl border border-[#BFA690]/50 bg-[#DDD6C9] px-3.5 py-3 text-base text-[#807D75] transition-colors hover:border-[#BFA690] focus:border-[#255643] focus:bg-[#DDD6C9] focus:outline-none focus:ring-2 focus:ring-[#255643]/15"
+                >
+                  {t.serviceOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
@@ -516,6 +540,40 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 )}
               </div>
 
+              <div>
+                <label
+                  htmlFor="modal-consent"
+                  className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#BFA690]/50 bg-[#DDD6C9] p-3.5 text-sm font-semibold leading-relaxed text-[#3B5745]"
+                >
+                  <input
+                    id="modal-consent"
+                    name="data_confirmation"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                    required
+                    aria-required="true"
+                    aria-invalid={fieldErrors.consent ? true : undefined}
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#255643]"
+                  />
+
+                  <span>{t.consentLabel} *</span>
+                </label>
+
+                {fieldErrors.consent && (
+                  <p
+                    id="contact-consent-error"
+                    className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-[#8B3A2E]"
+                  >
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{fieldErrors.consent}</span>
+                  </p>
+                )}
+              </div>
+
               <p className="text-xs font-medium text-[#827D75]">
                 {t.requiredNote}
               </p>
@@ -576,6 +634,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             />
             <span>{t.formspreeNote}</span>
           </p>
+
         </div>
       </div>
     </div>

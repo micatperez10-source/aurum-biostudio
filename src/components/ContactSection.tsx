@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Calendar,
   Mail,
-  ExternalLink,
   Copy,
   Check,
 } from 'lucide-react';
@@ -20,8 +19,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
 
   const consultationLabel =
     lang === 'en'
-      ? 'Free initial consultation'
-      : 'Consulta inicial gratuita';
+      ? 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH)'
+      : 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH)';
 
   const copiedLabel =
     lang === 'en'
@@ -60,11 +59,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:mt-10">
-              <a
+              <button
                 id="book-call-btn"
-                href={t.contact.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                type="button"
+                onClick={() => {
+                  const el = document.getElementById('service-main-cta');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    (el as HTMLButtonElement).click();
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 className="inline-flex w-full transform cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#255643] px-8 py-4 text-lg font-semibold text-[#E6E4DF] shadow-md transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg sm:w-auto"
               >
                 <Calendar
@@ -72,11 +78,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   aria-hidden="true"
                 />
                 <span>{t.contact.button}</span>
-                <ExternalLink
-                  className="h-4 w-4 text-[#958965]/70"
-                  aria-hidden="true"
-                />
-              </a>
+              </button>
             </div>
 
             <div className="mt-10 border-t border-[#E6E4DF] pt-8 text-sm text-[#827D75] sm:text-base">
@@ -118,6 +120,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang }) => {
                   {copiedLabel}
                 </span>
               )}
+
+
             </div>
           </div>
         </div>

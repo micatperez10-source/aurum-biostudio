@@ -4,6 +4,14 @@ export const CONTACT_EMAIL = 'aurum.biostudio@gmail.com';
 
 export const CALENDAR_URL = 'https://calendar.app.google/WYif7SfN72mDywPE7';
 
+export const WHATSAPP_NUMBER = 'PEGA_AQUI_TU_NUMERO';
+export const whatsappUrl = (lang: 'en' | 'es') =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    lang === 'en'
+      ? 'Hi Micaela, I would like to ask about a data review for my lab.'
+      : 'Hola Micaela, quisiera consultar por una revisión de datos para mi laboratorio.'
+  )}`;
+
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdeedrnk';
 
 const buildMailto = (email: string, subject: string, body: string) =>
