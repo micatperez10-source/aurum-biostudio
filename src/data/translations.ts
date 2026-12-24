@@ -6,7 +6,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     nav: {
       brand: 'Aurum BioStudio',
       subbrand: 'Clear biological data analysis',
-      badge: 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH) · 3 FOUNDING SLOTS / MONTH',
+      badge: 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH) · 3 FOUNDER SPOTS IN TOTAL',
       home: 'Home',
       whatIDo: 'What I do',
       services: 'Services',
@@ -19,12 +19,27 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
 
     hero: {
-      eyebrow: 'NON-SENSITIVE DATA ONLY (R&D, AGRO & BENCH) · 3 FOUNDING SLOTS / MONTH',
-      title: 'Is your result a real signal or a false positive?',
+      eyebrow: 'Non-sensitive data only (R&D, agro & bench)',
+      title: 'Is your result real, or a false positive?',
       titleHighlight: '',
-      subtitle: 'I review your non-sensitive biological data with a QA mindset in 5 business days: I separate noise from signal, document biases, and tell you what to do before repeating assays, pitching to investors, or submitting a paper.',
-      ctaButton: 'Reserve founding spot — US$ 240',
-      ctaNote: '24-hour viability guarantee (100% refund if there is no minimum basis) · NDA available · No clinical or identifiable data',
+      subtitle: 'A QA second look at your data before your investors take one. No hiring needed. Verdict in 5 business days.',
+      ctaButton: 'Is your dataset viable? Free check',
+      ctaNote: 'Describe it, no files needed. I reply within 24 h.',
+      secondaryCtaButton: 'Book a founder spot — US$ 240',
+      viabilityMailSubject: 'Dataset viability check - Aurum BioStudio',
+      viabilityMailBody: `Hello Micaela / Aurum BioStudio,
+
+I would like to check whether my dataset is viable for a data review.
+
+Please reply with:
+- Type of data (e.g. qPCR, gene expression, assay, CSV/Excel)
+- Question you want to answer
+- Number of samples
+- Deadline
+
+Do not attach files or send sensitive, clinical, patient or identifiable data in this email.
+
+Best regards,`,
     },
 
     whatIDo: {
@@ -74,7 +89,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
             '45-minute call to review findings (includes 1 round of adjustments)',
             '24-hour viability guarantee: 100% refund if, when reviewing the files, I confirm the dataset does not have the minimum structure to give you a solid verdict.',
           ],
-          ctaText: 'Request founding spot (3/3 spots left this month)',
+          ctaText: 'Request a founder spot (3 total)',
         },
         {
           id: 'data-review',
@@ -132,6 +147,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       title: 'Data Verdict: Real biological signal or a qPCR efficiency bias?',
       badge: 'DEMONSTRATION CASE · PUBLIC DATASET (CC BY 4.0)',
       neutralNote: 'Public benchmark dataset (CC BY 4.0) — Damgaard & Treebak, University of Copenhagen (Example qPCR.xlsx). Methodological sensitivity demonstration.',
+      realDataLabel: 'Real public data',
+      simulatedLabel: 'Simulated scenario',
       contextTitle: 'The problem audited',
       contextItems: [
         'Dataset: 10 experimental samples (Control n=5 vs. NR n=5), evaluating the gene of interest Nmrk2 normalized against the geometric mean of two reference genes (18s and Gapdh).',
@@ -478,7 +495,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
 
     about: {
       title: "Hi, I'm Micaela.",
-      text: "I trained as a chemist and work as a software QA analyst, so my job is to find what doesn't add up before someone else does. I apply the same mindset to lab data: I look for where a result breaks, document it and explain it in plain language. My analyses are reproducible, and I work in English and Spanish.",
+      text: "I have a background in chemistry and work as a software QA analyst, so my job is to find what doesn't add up before someone else does. I apply the same mindset to lab data: I look for where a result breaks, document it and explain it in plain language. My analyses are reproducible, and I work in English and Spanish.",
       bullets: ['Chemistry background, QA discipline', 'Reproducible, documented analysis', 'Fixed scope, price and deadline'],
     },
 
@@ -486,7 +503,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       title: 'Frequently asked questions',
       items: [
         {
-          question: 'What happens if my data has nothing actionable?',
+          question: "What if my data isn't enough to reach a verdict?",
           answer:
             'If within the first 24 hours I confirm the dataset lacks the minimum structure, I refund 100%. No specific result is promised.',
         },
@@ -705,7 +722,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     nav: {
       brand: 'Aurum BioStudio',
       subbrand: 'Análisis claro de datos biológicos',
-      badge: 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH) · 3 CUPOS FUNDADOR / MES',
+      badge: 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH) · 3 CUPOS FUNDADOR EN TOTAL',
       home: 'Inicio',
       whatIDo: 'Qué hago',
       services: 'Servicios',
@@ -718,12 +735,27 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
     },
 
     hero: {
-      eyebrow: 'SOLO DATOS NO SENSIBLES (I+D, AGRO Y BENCH) · 3 CUPOS FUNDADOR / MES',
+      eyebrow: 'Solo datos no sensibles (I+D, agro y bench)',
       title: '¿Tu resultado es señal real o un falso positivo?',
       titleHighlight: '',
-      subtitle: 'Reviso tus datos biológicos no sensibles con mirada de QA en 5 días hábiles: separo ruido de señal, documento sesgos y te digo qué hacer antes de repetir ensayos, defender ante inversores o enviar un paper.',
-      ctaButton: 'Reservar cupo fundador — US$ 240',
-      ctaNote: 'Garantía de viabilidad en 24 h (devolución del 100% si no hay base mínima) · NDA disponible · Sin datos clínicos ni identificables',
+      subtitle: 'Una segunda mirada de QA a tus datos antes de que la haga tu inversor, sin contratar a nadie. Veredicto en 5 días hábiles.',
+      ctaButton: '¿Es viable tu dataset? Consultalo gratis',
+      ctaNote: 'Describilo sin adjuntar archivos. Respondo en 24 h.',
+      secondaryCtaButton: 'Reservar cupo fundador — US$ 240',
+      viabilityMailSubject: 'Consulta de viabilidad de dataset - Aurum BioStudio',
+      viabilityMailBody: `Hola Micaela / Aurum BioStudio,
+
+Quiero consultar si mi dataset es viable para una revisión de datos.
+
+Por favor, respondé con:
+- Tipo de dato (por ejemplo, qPCR, expresión génica, assay, CSV/Excel)
+- Pregunta que querés resolver
+- Cantidad de muestras
+- Fecha límite
+
+No adjuntes archivos ni envíes datos sensibles, clínicos, de pacientes ni identificables en este correo.
+
+Saludos,`,
     },
 
     whatIDo: {
@@ -773,7 +805,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
             'Llamada de 45 minutos para revisar hallazgos (incluye 1 ronda de ajuste)',
             'Garantía de viabilidad en 24 h: devolución del 100% si al revisar los archivos confirmo que el dataset no tiene la estructura mínima para darte un veredicto sólido.',
           ],
-          ctaText: 'Pedir cupo fundador (quedan 3/3 este mes)',
+          ctaText: 'Pedir cupo fundador (3 en total)',
         },
         {
           id: 'data-review',
@@ -831,6 +863,8 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       title: 'Veredicto de Datos: ¿Señal biológica real o sesgo de eficiencia en qPCR?',
       badge: 'CASO DEMOSTRATIVO · DATASET PÚBLICO (CC BY 4.0)',
       neutralNote: 'Dataset de referencia pública (CC BY 4.0) — Damgaard & Treebak, Universidad de Copenhague (Example qPCR.xlsx). Demostración de sensibilidad metodológica.',
+      realDataLabel: 'Dato público real',
+      simulatedLabel: 'Escenario simulado',
       contextTitle: 'El problema auditado',
       contextItems: [
         'Dataset: 10 muestras experimentales (Control n=5 vs. NR n=5), evaluando el gen de interés Nmrk2 normalizado contra la media geométrica de dos genes de referencia (18s y Gapdh).',
@@ -1176,7 +1210,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
 
     about: {
       title: 'Hola, soy Micaela.',
-      text: 'Me formé como química y trabajo como analista de QA de software, así que mi oficio es encontrar lo que no cierra antes de que lo vea otro. Aplico esa misma mirada a datos de laboratorio: busco dónde se rompe un resultado, lo documento y te lo explico en lenguaje claro. Mis análisis son reproducibles y trabajo en inglés y español.',
+      text: 'Tengo formación en química y trabajo como analista de QA de software, así que mi oficio es encontrar lo que no cierra antes de que lo vea otro. Aplico esa misma mirada a datos de laboratorio: busco dónde se rompe un resultado, lo documento y te lo explico en lenguaje claro. Mis análisis son reproducibles y trabajo en inglés y español.',
       bullets: ['Formación en química, disciplina de QA', 'Análisis reproducible y documentado', 'Alcance, precio y plazo cerrados'],
     },
 
@@ -1184,7 +1218,7 @@ export const TRANSLATIONS: Record<Language, TranslationContent> = {
       title: 'Preguntas frecuentes',
       items: [
         {
-          question: '¿Qué pasa si mis datos no tienen nada accionable?',
+          question: '¿Qué pasa si mis datos no alcanzan para dar un veredicto?',
           answer:
             'Si en las primeras 24 horas confirmo que el dataset no tiene la estructura mínima, te devuelvo el 100%. No prometo un resultado específico.',
         },

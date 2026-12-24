@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
+import { CONTACT_EMAIL } from '../data/contact';
 
 interface HeroProps {
   lang: Language;
@@ -26,6 +27,9 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
   };
 
   const whatYouGet = t.whatIDo.items;
+  const viabilityMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    t.hero.viabilityMailSubject,
+  )}&body=${encodeURIComponent(t.hero.viabilityMailBody)}`;
 
   return (
     <section
@@ -33,14 +37,6 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
       className="relative overflow-hidden bg-[#DDD6C9] pt-12 pb-20 sm:pt-16 sm:pb-28"
     >
       <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E6E4DF] bg-[#DDD6C9] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[#827D75] shadow-xs">
-          <Sparkles
-            className="h-3.5 w-3.5 text-[#BFA690]"
-            aria-hidden="true"
-          />
-          <span>{t.hero.eyebrow}</span>
-        </div>
-
         <h1 className="mx-auto max-w-4xl text-4xl font-serif font-medium leading-[1.1] tracking-tight text-[#3B5745] sm:text-5xl md:text-6xl lg:text-7xl">
           {t.hero.title}
           {t.hero.titleHighlight && (
@@ -58,10 +54,9 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10">
-          <button
+          <a
             id="hero-cta-btn"
-            type="button"
-            onClick={scrollToContact}
+            href={viabilityMailto}
             className="inline-flex transform cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#255643] px-8 py-4 text-lg font-semibold text-[#E6E4DF] shadow-md transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg"
           >
             <span>{t.hero.ctaButton}</span>
@@ -69,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
               className="h-5 w-5 text-[#958965]"
               aria-hidden="true"
             />
-          </button>
+          </a>
 
           <p className="flex items-center justify-center gap-1.5 text-base font-medium text-[#827D75]">
             <Clock
@@ -77,6 +72,22 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
               aria-hidden="true"
             />
             <span>{t.hero.ctaNote}</span>
+          </p>
+
+          <button
+            type="button"
+            onClick={scrollToContact}
+            className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-[#E6E4DF] bg-[#DDD6C9] px-8 py-4 text-lg font-semibold text-[#255643] transition-colors hover:brightness-110"
+          >
+            <span>{t.hero.secondaryCtaButton}</span>
+          </button>
+
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-medium text-[#827D75] sm:text-sm">
+            <Sparkles
+              className="h-3.5 w-3.5 text-[#BFA690]"
+              aria-hidden="true"
+            />
+            <span>{t.hero.eyebrow}</span>
           </p>
         </div>
 

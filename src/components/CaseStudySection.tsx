@@ -53,6 +53,34 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
     setLightboxOpen(true);
   };
 
+  const renderFigureTabs = (figures: typeof t.figures, startIndex: number) =>
+    figures.map((figure, offset) => {
+      const index = startIndex + offset;
+
+      return (
+        <button
+          key={figure.src}
+          ref={(element) => {
+            tabRefs.current[index] = element;
+          }}
+          type="button"
+          role="tab"
+          id={`case-figure-tab-${index}`}
+          aria-selected={index === activeFigureIndex}
+          aria-controls="case-figure-panel"
+          tabIndex={index === activeFigureIndex ? 0 : -1}
+          onClick={() => selectFigure(index)}
+          className={`case-mono -mb-px whitespace-nowrap border-b-2 pb-3 pt-1 text-[10px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A87634] sm:text-[11px] ${
+            index === activeFigureIndex
+              ? 'border-[#1E4637] text-[#1E4637]'
+              : 'border-transparent text-[#52605B] hover:text-[#1E4637]'
+          }`}
+        >
+          {figure.tabLabel}
+        </button>
+      );
+    });
+
   useEffect(() => {
     if (!lightboxOpen) {
       return;
@@ -164,35 +192,37 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
           </div>
 
           <div className="border-b border-[#DCD3C2] py-6">
-            <div className="-mx-1 overflow-x-auto px-1">
-              <div
-                role="tablist"
-                aria-label={t.figuresTitle}
-                className="flex min-w-max items-center gap-6 border-b border-[#DCD3C2]"
-                onKeyDown={handleTabKeyDown}
-              >
-                {t.figures.map((figure, index) => (
-                  <button
-                    key={figure.src}
-                    ref={(element) => {
-                      tabRefs.current[index] = element;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`case-figure-tab-${index}`}
-                    aria-selected={index === activeFigureIndex}
-                    aria-controls="case-figure-panel"
-                    tabIndex={index === activeFigureIndex ? 0 : -1}
-                    onClick={() => selectFigure(index)}
-                    className={`case-mono -mb-px whitespace-nowrap border-b-2 pb-3 pt-1 text-[10px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A87634] sm:text-[11px] ${
-                      index === activeFigureIndex
-                        ? 'border-[#1E4637] text-[#1E4637]'
-                        : 'border-transparent text-[#52605B] hover:text-[#1E4637]'
-                    }`}
+            <div className="space-y-5">
+              <div>
+                <p className="case-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#52605B]">
+                  {t.realDataLabel} · Example qPCR.xlsx
+                </p>
+                <div className="-mx-1 mt-2 overflow-x-auto px-1">
+                  <div
+                    role="tablist"
+                    aria-label={`${t.realDataLabel} · Example qPCR.xlsx`}
+                    className="flex min-w-max items-center gap-6 border-b border-[#DCD3C2]"
+                    onKeyDown={handleTabKeyDown}
                   >
-                    {figure.tabLabel}
-                  </button>
-                ))}
+                    {renderFigureTabs(t.figures.slice(0, 3), 0)}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p className="case-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#52605B]">
+                  {t.simulatedLabel} · Scenario 7
+                </p>
+                <div className="-mx-1 mt-2 overflow-x-auto px-1">
+                  <div
+                    role="tablist"
+                    aria-label={`${t.simulatedLabel} · Scenario 7`}
+                    className="flex min-w-max items-center gap-6 border-b border-[#DCD3C2]"
+                    onKeyDown={handleTabKeyDown}
+                  >
+                    {renderFigureTabs(t.figures.slice(3), 3)}
+                  </div>
+                </div>
               </div>
             </div>
 

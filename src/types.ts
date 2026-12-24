@@ -22,6 +22,9 @@ export interface HeroContent {
   subtitle: string;
   ctaButton: string;
   ctaNote: string;
+  secondaryCtaButton: string;
+  viabilityMailSubject: string;
+  viabilityMailBody: string;
 }
 
 export interface WhatIDoItem {
@@ -156,6 +159,8 @@ export interface CaseStudyContent {
   title: string;
   badge: string;
   neutralNote: string;
+  realDataLabel: string;
+  simulatedLabel: string;
   contextTitle: string;
   contextItems: string[];
   verdictTitle: string;
