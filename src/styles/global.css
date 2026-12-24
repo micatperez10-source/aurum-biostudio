@@ -881,3 +881,43 @@ section[id],
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
+
+#services #service-card-data-verdict .sv-left #service-main-cta {
+  margin-top: 10px !important;
+}
+
+#services #service-card-data-verdict .sv-guarantee {
+  margin-top: 12px !important;
+  font-size: 15px !important;
+  text-align: center;
+}
+
+#services .sv-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 960px !important;
+  margin: 20px auto 0;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+#services .sv-foot-note {
+  margin: 0 !important;
+  color: #464F4A;
+}
+
+#services .sv-foot-link {
+  cursor: pointer;
+  font-weight: 600;
+  color: #1B3B2B;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: transparent;
+  border: none;
+}

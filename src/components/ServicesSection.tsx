@@ -23,19 +23,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
     founder: isEn
       ? 'Founding price (first 3 projects in exchange for a short testimonial) · Regular price: US$ 300'
       : 'Precio fundador (primeros 3 proyectos a cambio de testimonio breve) · Precio regular: US$ 300',
-    largerTitle: isEn
-      ? 'Need a larger volume or batch-by-batch follow-up?'
-      : '¿Necesitás analizar un volumen mayor o seguimiento por lote?',
-    largerText: isEn
-      ? 'After the Data Verdict, you can move to an expanded analysis or recurring data quality control, quoted according to the number of samples.'
-      : 'Después del Veredicto podés pasar a un análisis ampliado o control recurrente de calidad de datos, cotizado a medida según cantidad de muestras.',
-    largerCta: isEn ? 'Ask about a larger scope' : 'Consultar alcance mayor',
-    exclusionsTitle: isEn
-      ? 'What this service does NOT include'
-      : 'Qué NO incluye este servicio',
-    exclusions: isEn
-      ? 'Clinical or patient data, medical diagnosis, identifiable human information, regulatory sign-off/license, or wet-lab work.'
-      : 'Datos clínicos o de pacientes, diagnóstico médico, información humana identificable, firma/matrícula regulatoria ni trabajo de laboratorio húmedo (wet-lab).',
   };
 
   return (
@@ -55,9 +42,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           >
             {t.services.title}
           </h2>
-          <p className="mt-3 font-serif font-normal italic text-base leading-relaxed text-[#655A2A] sm:text-lg">
-            {t.services.intro}
-          </p>
         </div>
 
         {main && (
@@ -71,7 +55,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   {main.description}
                 </p>
 
-                <div className="mt-5 border-b border-[#D9CFBE] pb-4">
+                <div className="sv-price">
                   <span className="lining-nums block font-serif text-3xl font-bold text-[#255643]">
                     {main.price}
                   </span>
@@ -95,47 +79,35 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <span>{main.ctaText}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+
+                <p className="sv-guarantee text-base font-medium leading-relaxed text-[#2F3A36]">
+                  {t.services.guarantee}
+                </p>
               </div>
 
               <div className="sv-right">
                 <ul className="space-y-2.5 text-base font-medium text-[#2F3A36]">
-                  {main.features.map((feature, idx) => {
-                    const isGuarantee = idx === main.features.length - 1;
-                    return (
-                      <li key={`${main.id}-f-${idx}`} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#255643]" aria-hidden="true" />
-                        <span className={`leading-relaxed ${isGuarantee ? 'font-bold text-[#255643]' : ''}`}>{feature}</span>
-                      </li>
-                    );
-                  })}
+                  {main.features.map((feature, idx) => (
+                    <li key={`${main.id}-f-${idx}`} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#255643]" aria-hidden="true" />
+                      <span className="leading-relaxed">{feature}</span>
+                    </li>
+                  ))}
                 </ul>
-
               </div>
             </article>
           </div>
         )}
 
         <div className="sv-foot">
-          <div className="sv-foot-left">
-            <h4 className="font-serif text-lg font-bold text-[#255643]">{copy.largerTitle}</h4>
-            <p className="mt-2 text-sm font-medium leading-relaxed text-[#4A5550]">{copy.largerText}</p>
-            <button
-              type="button"
-              onClick={() => onContactService('custom')}
-              className="mt-3 cursor-pointer text-sm font-semibold text-[#255643] underline underline-offset-4 hover:text-[#1C4232]"
-            >
-              {copy.largerCta}
-            </button>
-          </div>
-
-          <div className="sv-foot-right">
-            <span className="block font-serif text-base font-bold text-[#8B3A2E]">
-              {copy.exclusionsTitle}
-            </span>
-            <span className="mt-1 block text-sm font-normal leading-relaxed text-[#8B3A2E]">
-              {copy.exclusions}
-            </span>
-          </div>
+          <p className="sv-foot-note">{t.services.footerExclusions}</p>
+          <button
+            type="button"
+            onClick={() => onContactService('custom')}
+            className="sv-foot-link"
+          >
+            {t.services.footerLink}
+          </button>
         </div>
 
       </div>
