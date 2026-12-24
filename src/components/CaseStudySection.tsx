@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
+import { CONTACT_EMAIL } from '../data/contact';
 
 interface CaseStudySectionProps {
   lang: Language;
@@ -158,6 +159,45 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
       `}</style>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="case-refined">
+          <header className="case-refined-head">
+            <p className="case-refined-tag">{t.tag}</p>
+            <h2 id="case-study-title" className="case-refined-title">
+              {t.title}
+            </h2>
+            <p className="case-refined-note">{t.nonSensitiveNote}</p>
+          </header>
+
+          <ol className="case-refined-rows">
+            <li className="case-refined-row">
+              <span className="case-refined-label">{t.caseRowLabels[0]}</span>
+              <div className="case-refined-body">
+                <p>{t.contextItems[0]}</p>
+              </div>
+            </li>
+            <li className="case-refined-row">
+              <span className="case-refined-label">{t.caseRowLabels[1]}</span>
+              <div className="case-refined-body">
+                <p>{t.verdictText}</p>
+              </div>
+            </li>
+            <li className="case-refined-row">
+              <span className="case-refined-label">{t.caseRowLabels[2]}</span>
+              <div className="case-refined-body">
+                <p>{t.decisionText}</p>
+                <span className="case-refined-repro">{t.reproducibleNote}</span>
+              </div>
+            </li>
+          </ol>
+
+          <p className="case-refined-foot">
+            <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.viabilityLink)}`}>
+              {t.viabilityLink}
+            </a>
+          </p>
+        </div>
+
+        <div className="case-legacy">
         <header className="max-w-3xl">
           <p className="case-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#A87634] sm:text-[11px]">
             {t.tag}
@@ -166,7 +206,6 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
             {t.badge}
           </span>
           <h2
-            id="case-study-title"
             className="mt-3 font-serif text-3xl font-bold leading-tight tracking-tight text-[#1E4637] sm:text-4xl"
           >
             {t.title}
@@ -192,7 +231,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
           </div>
 
           <div className="border-b border-[#DCD3C2] py-6">
-            <div className="space-y-5">
+            <div className="case-tabs-wrap">
               <div>
                 <p className="case-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#52605B]">
                   {t.realDataLabel} · Example qPCR.xlsx
@@ -304,18 +343,17 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
             </div>
           </div>
 
-          <details className="group pt-4">
+          <details className="group case-accordion">
             <summary className="case-accordion-summary flex cursor-pointer items-center justify-between gap-4 py-1 text-sm font-semibold text-[#1E4637] transition-colors hover:text-[#A87634]">
-              <span className="flex items-start gap-2.5">
-                <span className="case-accordion-plus case-mono mt-0.5 inline-block text-base leading-none text-[#A87634]">
-                  +
-                </span>
-                <span>{t.accordionSummary}</span>
+              <span>{t.accordionSummary}</span>
+              <span className="case-accordion-indicator case-mono" aria-hidden="true">
+                <span className="case-accordion-open">−</span>
+                <span className="case-accordion-closed">+</span>
               </span>
             </summary>
 
-            <div className="mt-5 border-t border-[#DCD3C2] pt-5">
-              <div className="grid gap-8 lg:grid-cols-2">
+            <div className="case-accordion-body">
+              <div className="case-accordion-grid">
                 <div>
                   <h4 className="font-serif text-lg font-bold text-[#1E4637]">{t.contextTitle}</h4>
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#222B28]">
@@ -338,26 +376,29 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ lang }) => {
                       </li>
                     ))}
                   </ul>
-
-                  <h4 className="mt-6 font-serif text-lg font-bold text-[#1E4637]">{t.nextTitle}</h4>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#222B28]">
-                    {t.nextSteps.map((step, index) => (
-                      <li key={index} className="flex gap-2.5">
-                        <span className="mt-2 h-px w-3 shrink-0 bg-[#A87634]" aria-hidden="true" />
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
 
-              <p className="mt-6 border-t border-[#DCD3C2] pt-4 text-xs leading-relaxed text-[#52605B]">
+              <div className="case-accordion-next">
+                <h4 className="font-serif text-lg font-bold text-[#1E4637]">{t.nextTitle}</h4>
+                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#222B28]">
+                  {t.nextSteps.map((step, index) => (
+                    <li key={index} className="flex gap-2.5">
+                      <span className="mt-2 h-px w-3 shrink-0 bg-[#A87634]" aria-hidden="true" />
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="case-accordion-source">
                 <span className="font-semibold text-[#222B28]">{t.sourceLabel}: </span>
                 {t.sourceText}
               </p>
             </div>
           </details>
         </article>
+        </div>
       </div>
 
       {lightboxOpen && (

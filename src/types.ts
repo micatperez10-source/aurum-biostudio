@@ -190,6 +190,10 @@ export interface CaseStudyContent {
   conditions: string[];
   ctaText: string;
   ctaButton: string;
+  nonSensitiveNote: string;
+  caseRowLabels: [string, string, string];
+  reproducibleNote: string;
+  viabilityLink: string;
   sourceLabel: string;
   sourceText: string;
 }
